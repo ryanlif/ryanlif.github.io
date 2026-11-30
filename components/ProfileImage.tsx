@@ -4,7 +4,7 @@ const ProfileImage = (): JSX.Element => {
     
     return (
         <Image
-            className="select-none transition-all pointer-events-none rounded-xl shadow-md dark:shadow-glow-soft"
+            className="w-48 sm:w-[260px] h-auto select-none transition-all pointer-events-none rounded-xl shadow-md dark:shadow-glow-soft"
             src="/images/newme.jpg"
             // onMouseOver = {e => e.currentTarget.src = "/images/gelo.HEIC"}
             // onMouseOut = {e => e.currentTarget.src = "/images/me.jpg"}

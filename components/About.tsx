@@ -13,10 +13,11 @@ const About = (): JSX.Element => {
 	const summaryParts = summary.split(new RegExp(`(${[highlight, ...subtleHighlights].map(escapeRegExp).join('|')})`));
 	return (
 		<section className="grid gap-12" id="about">
-			{/* Two columns on wider screens: the name sits above the text column, so the photo lines up with the first line of the bio. */}
+			{/* Two columns on wider screens: the name sits above the text column, so the photo lines up with the first line of the bio.
+			    On phones and small tablets everything stacks: name, photo and contact details, then the bio. */}
 			<div className="md:grid md:grid-cols-[auto_minmax(0,36rem)] md:gap-x-8">
 				<h1 className="text-4xl font-bold pb-8 md:pb-4 md:col-start-2">{personalInfo.name}</h1>
-				<div className="hidden md:block md:col-start-1 md:row-start-2 rounded-md">
+				<div className="mb-8 md:mb-0 md:col-start-1 md:row-start-2 rounded-md">
 					<ProfileImage></ProfileImage>
 					<p className="text-base mt-4 font-bold text-gray-700 dark:text-gray-200 hover:underline"><span>Email:</span> <a href={`mailto:${personalInfo.about.email}`} className="text-base font-normal text-gray-700 dark:text-gray-200">{personalInfo.about.email}</a> </p>
 					<p className="text-base mt-1 font-bold text-gray-700 dark:text-gray-200">Phone: <span className="text-base font-normal text-gray-700 dark:text-gray-200">+1 (662) 325-7624</span></p>
@@ -32,13 +33,13 @@ const About = (): JSX.Element => {
 						from <ExtLink href= {personalInfo.about.phdcollege.link}>{personalInfo.about.phdcollege.name}</ExtLink> in 2026, and I am fortunate to have Dr. <ExtLink href={personalInfo.about.advisor.link}>{personalInfo.about.advisor.name}</ExtLink> as my advisor. 
 						Prior to this, I received my B.S. degrees in Statistics and Computer Science (dual degree) in 2017 and M.S. degree in Computer Science in 2020 from the University of Science and Technology of China (USTC).  
 					</p>
-					<p className = "text-xl font-bold text-gray-600 dark:text-gray-200 mt-4"> Research Interest: </p>
-					<p className = "text-base text-gray-500 dark:text-gray-100 mt-1">
+					<p className = "text-xl font-bold mt-4"> Research Interest: </p>
+					<p className = "text-base mt-1">
 							{summaryParts.map((part, i) =>
 								part === highlight ? (
-									<span key={i} className="font-bold text-gray-700 dark:text-white">{part}</span>
+									<span key={i} className="font-bold">{part}</span>
 								) : subtleHighlights.includes(part) ? (
-									<span key={i} className="font-semibold text-gray-700 dark:text-white">{part}</span>
+									<span key={i} className="font-semibold">{part}</span>
 								) : (
 									<Fragment key={i}>{part}</Fragment>
 								)
@@ -50,6 +51,22 @@ const About = (): JSX.Element => {
 						Re-architecting this site with some modern web technologies.
 					</p> */}
 				</div>
+			</div>
+			{/* Recruiting notice for prospective students, shown after the introduction and before Honors and Awards. */}
+			<div className="rounded-r-lg border-l-4 border-accent dark:border-accent-glow bg-gray-50 dark:bg-gray-900 px-5 py-4">
+				<p className="text-lg font-bold">To Prospective Students</p>
+				<p className="text-base mt-1">
+					<span className="font-bold">Ph.D. students: </span>
+					I am recruiting highly motivated, hardworking Ph.D. students to join my lab in <span className="font-semibold">Fall 2027</span> to
+					develop AI/ML methods for interdisciplinary applications.
+					If you are interested and have a strong background in engineering, statistics, computer science, operations research, or a related field,
+					please send your CV, transcripts, and a brief research statement through our <ExtLink href="https://mapleslab.ryanflin.com/#join">lab inquiry form</ExtLink>.
+				</p>
+				<p className="text-base mt-3">
+					<span className="font-bold">Undergraduate and master&apos;s students: </span>
+					If you are interested in gaining research experience in AI/ML, you are welcome to email me with
+					your CV and a brief description of your interests.
+				</p>
 			</div>
 		</section>
 	);

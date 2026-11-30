@@ -1,5 +1,4 @@
 import personalInfo from './data/personalInfo.json';
-import SupportingBox from './SupportingBox';
 
 
 const Footer = (): JSX.Element => {
@@ -9,10 +8,6 @@ const Footer = (): JSX.Element => {
         <footer>
             <div className="mb-9 pb-0 pl-6 max-w-4xl flex items-center justify-between text-sm opacity-60 m-auto pt-20 pr-5">
                 <p> &copy; {new Date().getFullYear()}. {personalInfo.copyright}</p>
-                {/* On wider screens these links sit under the contact info in About; keep them here for phones, where that column is hidden. */}
-                <div className="md:hidden">
-                    <SupportingBox></SupportingBox>
-                </div>
             </div>
             
             <p className="text-center text-sm opacity-40 dark:opacity-50 pb-4 pt-4">

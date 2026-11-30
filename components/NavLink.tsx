@@ -13,8 +13,8 @@ const NavLink = ({title, href}: Props): JSX.Element => {
 		<Link href={href}>
 			<button
 				type="button"
-				className={`rounded-lg no-underline flex h-8 mr-0 pr-5 pl-5 
-					items-center border-none cursor-pointer font-bold text-sm 
+				className={`rounded-lg no-underline flex h-8 mr-0 px-1.5 sm:px-5 
+					items-center border-none cursor-pointer font-bold text-[13px] sm:text-sm 
 					${router.asPath === href ? 'bg-black dark:bg-white text-white dark:text-black' : 'bg-auto'}`}>
 				{title}
 			</button>
