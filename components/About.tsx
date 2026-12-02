@@ -61,7 +61,7 @@ const About = (): JSX.Element => {
 					develop AI/ML methods for interdisciplinary applications.
 					If you are interested and have a strong background in engineering, statistics, computer science, operations research, or a related field,
 					please send your CV, transcripts, and a brief research statement to our lab email <span className="font-semibold text-accent dark:text-accent-glow">maples-lab@ise.msstate.edu</span> or
-					through our <ExtLink href="https://mapleslab.ryanflin.com/#join">lab inquiry form</ExtLink>.
+					through our <ExtLink href="https://mapleslab.ryanflin.com/#join"><span className="font-semibold text-accent dark:text-accent-glow">lab inquiry form</span></ExtLink>.
 				</p>
 				<p className="text-base mt-3">
 					<span className="font-bold">Undergraduate and master&apos;s students: </span>
