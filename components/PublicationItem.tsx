@@ -34,7 +34,7 @@ const PublicationItem = ({publication, index, prefix = ''}: Props): JSX.Element 
             </p>
             <p className = "text-base bold text-gray-700 dark:text-gray-200 flex justify-between items-center">
                 <span className = "text-sky-600"><span dangerouslySetInnerHTML={{ __html: publication.note }}/></span>
-                <span className = "text-base text-gray-600 dark:text-gray-300">
+                <span className = "text-base text-right text-gray-600 dark:text-gray-300">
                 {publication.links.map((linkItem: any, idx: any) => (
                     <ExtLink href={linkItem.url} key={idx}> [{linkItem.name}] &nbsp;</ExtLink>
                 ))}</span>
